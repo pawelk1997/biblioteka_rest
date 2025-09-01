@@ -1,0 +1,56 @@
+
+{% extends "base.html" %}
+{% block title %}Lista książek{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col">
+        <h2>📚 Lista książek</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Tytuł</th>
+                    <th>Autor</th>
+                    <th>Rok</th>
+                    <th>Przeczytana?</th>
+                    <th>Akcje</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for book in books %}
+                <tr>
+                    <td>{{ book.id }}</td>
+                    <td>{{ book.title }}</td>
+                    <td>{{ book.author }}</td>
+                    <td>{{ book.year }}</td>
+                    <td>{{ "Tak" if book.read else "Nie" }}</td>
+                    <td>
+                        <a href="{{ url_for('edit', book_id=book.id) }}">Edytuj</a>
+                        <form class="inline" method="POST" action="{{ url_for('delete', book_id=book.id) }}">
+                            {{ form.hidden_tag() }}
+                            <button type="submit" class="danger">Usuń</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <p class="muted">API: <code>GET /api/books</code>, <code>POST /api/books</code>, <code>GET /api/books/&lt;id&gt;</code>, <code>PUT /api/books/&lt;id&gt;</code>, <code>DELETE /api/books/&lt;id&gt;</code></p>
+    </div>
+    <div class="col">
+        <h2>➕ Dodaj książkę</h2>
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            <table>
+                {% for field in form if field.widget.input_type != "hidden" and field.name != "submit" %}
+                <tr>
+                    <th>{{ field.label }}</th>
+                    <td>{{ field() }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+            {{ form.submit() }}
+        </form>
+    </div>
+</div>
+{% endblock %}
