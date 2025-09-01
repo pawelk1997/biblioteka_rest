@@ -1,8 +1,7 @@
 
-# 📚 Biblioteka (Flask + REST, bez SQL)
+# Biblioteka (Flask + REST, bez SQL)
 
 Prosta aplikacja do katalogowania książek z formularzami (WTForms) oraz API REST.
-**Bez użycia SQL** – dane są przechowywane w lokalnym pliku `data.json`.
 
 ## Wymagania
 - Python 3.10+
@@ -58,10 +57,3 @@ curl -X DELETE http://127.0.0.1:5000/api/books/1
     "books": []
   }
   ```
-
-## Styl i PEP8
-- Kod jest krótki i czytelny, z typami (type hints) w kluczowych miejscach.
-- Możesz uruchomić `flake8`/`ruff` według preferencji, ale nie są wymagane.
-
----
-Miłej pracy i powodzenia! 🎉
